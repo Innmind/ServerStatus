@@ -12,7 +12,7 @@ use Innmind\Server\Control\Server\{
     Processes,
     Command,
 };
-use Innmind\Validation\Is;
+use Innmind\Validation\Type;
 use Innmind\Immutable\{
     Str,
     Attempt,
@@ -84,7 +84,7 @@ final class LinuxFacade
                     ->toString(),
             )
             ->map(static fn($cores) => (int) $cores)
-            ->keep(Is::int()->positive()->asPredicate())
+            ->keep(Type::int()->positive()->asPredicate())
             ->otherwise(static fn() => Maybe::just(1))
             ->map(Cores::of(...));
 

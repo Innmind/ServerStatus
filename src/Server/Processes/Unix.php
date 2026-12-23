@@ -16,7 +16,7 @@ use Innmind\Time\{
     Clock,
     Format,
 };
-use Innmind\Validation\Is;
+use Innmind\Validation\Type;
 use Innmind\Immutable\{
     Str,
     Sequence,
@@ -134,12 +134,12 @@ final class Unix implements Implementation
                 ->map(static fn($part) => $part->toString());
             $user = $parts
                 ->get(0)
-                ->keep(Is::string()->nonEmpty()->asPredicate())
+                ->keep(Type::string()->nonEmpty()->asPredicate())
                 ->map(User::of(...));
             $pid = $parts
                 ->get(1)
                 ->map(static fn($value) => (int) $value)
-                ->keep(Is::int()->positive()->asPredicate())
+                ->keep(Type::int()->positive()->asPredicate())
                 ->map(Pid::of(...));
             $percentage = $parts
                 ->get(2)
@@ -151,7 +151,7 @@ final class Unix implements Implementation
                 ->flatMap(Memory::maybe(...));
             $command = $parts
                 ->get(4)
-                ->keep(Is::string()->nonEmpty()->asPredicate())
+                ->keep(Type::string()->nonEmpty()->asPredicate())
                 ->map(Command::of(...));
             $start = Maybe::just(
                 $this->clock->at($start, Format::of('D M j H:i:s Y'))->maybe(),

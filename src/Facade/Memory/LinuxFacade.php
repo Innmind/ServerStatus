@@ -11,7 +11,7 @@ use Innmind\Server\Control\Server\{
     Processes,
     Command,
 };
-use Innmind\Validation\Is;
+use Innmind\Validation\Type;
 use Innmind\Immutable\{
     Str,
     Map,
@@ -84,9 +84,9 @@ final class LinuxFacade
                         ->get('value')
                         ->map(static fn($value) => (int) $value)
                         ->keep(
-                            Is::int()
+                            Type::int()
                                 ->positive()
-                                ->or(Is::value(0))
+                                ->or(Type::value(0))
                                 ->asPredicate(),
                         )
                         ->map(Bytes::of(...)),
@@ -108,9 +108,9 @@ final class LinuxFacade
         $used = Maybe::all($total, $free)
             ->map(static fn(Bytes $total, Bytes $free) => $total->toInt() - $free->toInt())
             ->keep(
-                Is::int()
+                Type::int()
                     ->positive()
-                    ->or(Is::value(0))
+                    ->or(Type::value(0))
                     ->asPredicate(),
             )
             ->map(Bytes::of(...));

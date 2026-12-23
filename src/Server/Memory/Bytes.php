@@ -4,7 +4,7 @@ declare(strict_types = 1);
 namespace Innmind\Server\Status\Server\Memory;
 
 use Innmind\IO\Stream\Size;
-use Innmind\Validation\Is;
+use Innmind\Validation\Type;
 use Innmind\Immutable\{
     Str,
     Maybe,
@@ -67,9 +67,9 @@ final class Bytes
         if ($bytes === (string) (int) $bytes) {
             return Maybe::just((int) $bytes)
                 ->keep(
-                    Is::int()
+                    Type::int()
                         ->positive()
-                        ->or(Is::value(0))
+                        ->or(Type::value(0))
                         ->asPredicate(),
                 )
                 ->map(static fn($value) => new self($value));
@@ -139,9 +139,9 @@ final class Bytes
         return Maybe::of($multiplier)
             ->map(static fn($multiplier) => (int) (((float) $bytes->toString()) * (float) $multiplier))
             ->keep(
-                Is::int()
+                Type::int()
                     ->positive()
-                    ->or(Is::value(0))
+                    ->or(Type::value(0))
                     ->asPredicate(),
             )
             ->map(static fn($bytes) => new self($bytes));
