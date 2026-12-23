@@ -13,7 +13,7 @@ use Innmind\Server\Control\Server\{
     Command,
     Process\Output,
 };
-use Innmind\Validation\Is;
+use Innmind\Validation\Type;
 use Innmind\Immutable\{
     Str,
     Sequence,
@@ -107,7 +107,7 @@ final class Unix implements Implementation
         $volumes = $partsByLine->map(static function($parts): Maybe {
             $mountPoint = $parts
                 ->get('mountPoint')
-                ->keep(Is::string()->nonEmpty()->asPredicate())
+                ->keep(Type::string()->nonEmpty()->asPredicate())
                 ->map(MountPoint::of(...));
             $size = $parts
                 ->get('size')
