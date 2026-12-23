@@ -2,10 +2,20 @@
 
 ## [Unreleased]
 
+### Added
+
+- `Innmind\Server\Status\Server\Process\Pid::matches()`
+- `Innmind\Server\Status\Server\Disk\Volume\MountPoint::matches()`
+
 ### Changed
 
 - Requires `innmind/validation:~3.3`
 - Requires `innmind/static-analysis:~2.1`
+
+### Deprecated
+
+- `Innmind\Server\Status\Server\Process\Pid::is()`
+- `Innmind\Server\Status\Server\Disk\Volume\MountPoint::is()`
 
 ## 6.1.0 - 2026-08-16
 

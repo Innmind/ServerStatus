@@ -30,13 +30,22 @@ final class Pid
     #[\NoDiscard]
     public function equals(self $pid): bool
     {
-        return $pid->is($this->value);
+        return $pid->matches($this->value);
     }
 
     #[\NoDiscard]
-    public function is(int $value): bool
+    public function matches(int $value): bool
     {
         return $this->value === $value;
+    }
+
+    /**
+     * @deprecated Use self::matches() instead
+     */
+    #[\NoDiscard]
+    public function is(int $value): bool
+    {
+        return $this->matches($value);
     }
 
     /**
